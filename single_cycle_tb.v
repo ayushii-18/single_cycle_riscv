@@ -1,4 +1,8 @@
-module single_cycle_top_tb();
+`include "single_cycle_top.v"
+
+
+
+module single_cycle_tb();
   reg clk,rst;
   
   single_cycle_top dut(.clk(clk),.rst(rst));

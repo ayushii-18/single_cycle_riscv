@@ -1,3 +1,15 @@
+`include "alu_decoder.v"
+`include "ALU.v"
+`include "control_unit_top.v"
+`include "data_memory.v"
+`include "instruction_memory.v"
+`include "main_decoder.v"
+`include "mux.v"
+`include "pc_adder.v"
+`include "PC.v"
+`include "register_file.v"
+`include "sign_entent.v"
+
 module single_cycle_top(clk,rst);
   input clk,rst;
   
@@ -50,6 +62,7 @@ module single_cycle_top(clk,rst);
                  .immsrc(immsrc_top[0]),
                  .immext(immext_top));
   
+
   ALU alu(.A(rd1_top),
           .B(srcb),
           .result(aluout),
@@ -58,7 +71,7 @@ module single_cycle_top(clk,rst);
           .carry(),
           .zero(),
           .negative());
-  
+
   control_unit_top CU(.op(instr_top[6:0]),
                       .funct3(instr_top[14:12]),
                       .funct7(instr_top[31:25]),

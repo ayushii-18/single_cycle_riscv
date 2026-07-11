@@ -1,3 +1,5 @@
+
+
 module control_unit_top(op,funct3,funct7,resultsrc,memwrite,alusrc,regwrite,immsrc,branch,alucontrol);
   output [2:0] alucontrol;   
   output branch,regwrite,memwrite,alusrc,resultsrc;
